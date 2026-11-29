@@ -1,7 +1,8 @@
-import Image from "next/image";
 import React from "react";
 import { highlight } from "sugar-high";
 import A from "./app/components/A";
+import PhotoRow from "./app/components/photo-row";
+import ZoomableImage from "./app/components/zoomable-image";
 import { EmergentAttendeeReferralChart } from "./app/posts/(components)/AttendeeReferralChart";
 import {
   MoodEnergyByWeekdayChart,
@@ -92,7 +93,8 @@ export function useMDXComponents(
     h4: createHeading(4),
     h5: createHeading(5),
     h6: createHeading(6),
-    Image,
+    Image: ZoomableImage,
+    PhotoRow,
     a: A,
     code: Code,
     hr: Dinkus,

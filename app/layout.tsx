@@ -5,6 +5,7 @@ import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import Footer from "./components/footer";
+import Lightbox from "./components/lightbox";
 import { Navbar } from "./components/nav";
 import { DESCRIPTION, NAME } from "./copywriting";
 import "./global.css";
@@ -92,6 +93,7 @@ export default function RootLayout({
               {children}
             </div>
             <Footer />
+            <Lightbox />
             <Analytics />
             <SpeedInsights />
           </main>
