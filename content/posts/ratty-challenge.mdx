@@ -17,7 +17,9 @@ That's why, when I noticed that my entire Thursday was free during reading perio
 >
 >Friends old and new,
 >
-><Image src="/posts/ratty-invite.jpg" alt="You are cordially invited to join me for The Ratty Challenge" width={500} height={500} className="max-w-[18rem]" />
+><PhotoRow size="small">
+>  <Image src="/posts/ratty-invite.jpg" alt="You are cordially invited to join me for The Ratty Challenge" width={500} height={500} />
+></PhotoRow>
 >
 >For the first, last, and only time, I will be attempting Brown University's esteemed **Ratty Challenge** this Thursday, December 11th, 2025. That's right: I'll spend 12.5 uninterrupted hours in the finest refectory in all the land.
 >
@@ -53,8 +55,9 @@ Now, it was my turn to become part of the challenge's history.
 
 # Pulling it off in 2025
 
-<Image src="/posts/ratty-outside.jpeg" alt="Early morning photo of the exterior of the Ratty, as dawn breaks behind it." width={4032} height={3024} className="mx-auto! max-w-[18rem]" />
-<p className="text-center text-sm text-gray-500 my-2! italic">Dawn breaks behind the Ratty as I arrive at 6:55am.<br />I won't have another breath of fresh air for over 12 hours.</p>
+<PhotoRow size="small">
+  <Image src="/posts/ratty-outside.jpeg" alt="Early morning photo of the exterior of the Ratty, as dawn breaks behind it." width={4032} height={3024} caption={<>Dawn breaks behind the Ratty as I arrive at 6:55am.<br />I won't have another breath of fresh air for over 12 hours.</>} />
+</PhotoRow>
 
 On the big day, I woke up to my alarm at 6:30am after extensive "preparations" for the challenge the night before at GCB. (What else is a senior supposed to do on a Wednesday night?)
 
@@ -78,24 +81,14 @@ I left a digicam out on the table all day and told each arriving visitor that th
 
 And oh boy, did they deliver. Here are a few photos from the day:
 
-<div className="grid grid-cols-2 gap-4">
-  <div>
-    <Image src="/posts/ratty-digicam1.JPG" alt="Up-close photo of bread, with a water bottle on one side and a napkin dispenser on the other. Alex's head, which is out of focus, pokes up from behind the bread." width={4320} height={3240} />
-    <p className="text-center text-sm text-gray-500 my-2! italic">Artistic bread (with out-of-focus cameo by yours truly)</p>
-  </div>
-  <div>
-    <Image src="/posts/ratty-digicam2.JPG" alt="Alex, Atharva, Chai, and Omeed gathered around the table with food-filled plates and Alex's laptop." width={4320} height={3240} />
-    <p className="text-center text-sm text-gray-500 my-2! italic">Lunchtime!</p>
-  </div>
-  <div>
-    <Image src="/posts/ratty-digicam3.JPG" alt="Michael reaching for food from a plate containing two hot dogs, a bunch of tater tots, and ketchup." width={4320} height={3240} />
-    <p className="text-center text-sm text-gray-500 my-2! italic">And the award for Most American Lunch goes to...</p>
-  </div>
-  <div>
-    <Image src="/posts/ratty-digicam4.JPG" alt="Cecily and Arin take a selfie." width={4320} height={3240} />
-    <p className="text-center text-sm text-gray-500 my-2! italic">Selfie!</p>
-  </div>
-</div>
+<PhotoRow>
+  <Image src="/posts/ratty-digicam1.JPG" alt="Up-close photo of bread, with a water bottle on one side and a napkin dispenser on the other. Alex's head, which is out of focus, pokes up from behind the bread." width={4320} height={3240} caption={<>Artistic bread (with out-of-focus cameo by yours truly)</>} />
+  <Image src="/posts/ratty-digicam2.JPG" alt="Alex, Atharva, Chai, and Omeed gathered around the table with food-filled plates and Alex's laptop." width={4320} height={3240} caption={<>Lunchtime!</>} />
+</PhotoRow>
+<PhotoRow>
+  <Image src="/posts/ratty-digicam3.JPG" alt="Michael reaching for food from a plate containing two hot dogs, a bunch of tater tots, and ketchup." width={4320} height={3240} caption={<>And the award for Most American Lunch goes to...</>} />
+  <Image src="/posts/ratty-digicam4.JPG" alt="Cecily and Arin take a selfie." width={4320} height={3240} caption={<>Selfie!</>} />
+</PhotoRow>
 
 I've chosen to save the rest of the digicam photos for my wonderful guests, as thanks for taking time out of their day to entertain my crazy ideas.
 
@@ -159,16 +152,10 @@ Yes, I know the Ratty is a dining hall and all, but allow me to answer your ques
 
 # Reflections
 
-<div className="grid grid-cols-2 gap-4">
-  <div>
-    <Image src="/posts/ratty-final-table.jpeg" alt="Alex takes a selfie with Talia, Jackie, Chai, Thor (a surprise guest!), Yi, Luke, Aaron, Ella, Siddharta, Irene, Sulan, and Dena gathered around two tables pushed together." width={4320} height={3240} />
-    <p className="text-center text-sm text-gray-500 my-2! italic">Final table selfie, 4 minutes before we were kicked out</p>
-  </div>
-  <div>
-    <Image src="/posts/ratty-empty.jpeg" alt="Wide-angle photo of the Ratty from the dish bussing station, with only Sulan, Irene, and a few Dining staff members left." width={4320} height={3024} />
-    <p className="text-center text-sm text-gray-500 my-2! italic">Empty Ratty once again</p>
-  </div>
-</div>
+<PhotoRow>
+  <Image src="/posts/ratty-final-table.jpeg" alt="Alex takes a selfie with Talia, Jackie, Chai, Thor (a surprise guest!), Yi, Luke, Aaron, Ella, Siddharta, Irene, Sulan, and Dena gathered around two tables pushed together." width={4032} height={3024} caption={<>Final table selfie, 4 minutes before we were kicked out</>} />
+  <Image src="/posts/ratty-empty.jpeg" alt="Wide-angle photo of the Ratty from the dish bussing station, with only Sulan, Irene, and a few Dining staff members left." width={5712} height={4284} caption={<>Empty Ratty once again</>} />
+</PhotoRow>
 
 At 7:45pm, I and 11 of my wonderful guests were (mercifully) kicked out by the Dining staff, marking the end of my Ratty Challenge.
 

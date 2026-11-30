@@ -30,6 +30,8 @@
   --color-muted-border: var(--color-solarized-base0);
   --color-muted-foreground: var(--color-solarized-base00);
   --color-border: var(--color-solarized-base1);
+  /* image captions: one click lighter than the body text */
+  --color-caption: var(--color-solarized-base01);
 
   /* Primary color scheme using solarized blue */
   --color-primary: var(--color-solarized-blue);
@@ -54,6 +56,8 @@
   --color-muted-border: var(--color-solarized-base00);
   --color-muted-foreground: var(--color-solarized-base0);
   --color-border: var(--color-solarized-base01);
+  /* image captions: one click darker than the body text */
+  --color-caption: var(--color-solarized-base1);
 }
 
 /* Syntax highlighting variables */

@@ -12,7 +12,7 @@ type ZoomableImageProps = ImageProps & {
 };
 
 const captionClass =
-  "text-center text-xs sm:text-sm text-gray-500 my-2! italic";
+  "text-center text-xs sm:text-sm text-caption my-2! italic";
 
 /**
  * Drop-in replacement for next/image that opens the site-wide <Lightbox />

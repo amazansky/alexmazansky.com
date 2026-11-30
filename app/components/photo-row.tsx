@@ -104,7 +104,7 @@ export default function PhotoRow({
         })}
       </div>
       {caption && (
-        <figcaption className="text-center text-sm text-gray-500 my-2! italic">
+        <figcaption className="text-center text-sm text-caption my-2! italic">
           {caption}
         </figcaption>
       )}
