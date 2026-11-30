@@ -32,6 +32,9 @@
   --color-border: var(--color-solarized-base1);
   /* image captions: one click lighter than the body text */
   --color-caption: var(--color-solarized-base01);
+  /* seven hills minimap: card background and map lines */
+  --color-minimap: var(--color-solarized-base2);
+  --color-minimap-line: var(--color-solarized-base01);
 
   /* Primary color scheme using solarized blue */
   --color-primary: var(--color-solarized-blue);
@@ -58,6 +61,8 @@
   --color-border: var(--color-solarized-base01);
   /* image captions: one click darker than the body text */
   --color-caption: var(--color-solarized-base1);
+  --color-minimap: var(--color-solarized-base02);
+  --color-minimap-line: var(--color-solarized-base1);
 }
 
 /* Syntax highlighting variables */
@@ -215,5 +220,66 @@ a {
 @media (prefers-reduced-motion: no-preference) {
   html:has(:target) {
     scroll-behavior: smooth;
+  }
+}
+
+/* Seven hills route minimap (see app/posts/(components)/SevenHillsMinimap.tsx).
+   Shown from 880px. The post stays centered while the right margin fits a
+   full-size map; below that, the page slides left continuously (down to a
+   2rem margin) to keep room for it. The map grows from 200px to 280px with
+   the window and never shrinks again at larger widths.
+
+   At 880px the layout switches between centered (no map) and shifted (map).
+   Both margins are explicit lengths so that switch animates, and the map
+   fades in/out instead of popping.
+
+   --post-left is the post's left margin. 100% resolves to the viewport width
+   both in the body's margin and in the fixed map's `left`, so they agree. */
+@media (min-width: 640px) {
+  body:has([data-route-minimap]) {
+    --post-left: calc((100% - 36rem) / 2);
+    margin-left: var(--post-left);
+    transition: background-color 0.3s ease, border-color 0.3s ease,
+      color 0.3s ease, margin-left 0.35s ease;
+  }
+}
+
+.route-minimap {
+  /* Hidden state sits where the map is at 880px, so it fades in/out there. */
+  left: 40rem;
+  width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(1rem);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+@media (min-width: 880px) {
+  body:has([data-route-minimap]) {
+    --post-left: max(
+      2rem,
+      min((100% - 36rem) / 2, 100% - 36rem - 4rem - 280px)
+    );
+  }
+
+  .route-minimap {
+    left: calc(var(--post-left) + 36rem + 2rem);
+    width: clamp(200px, calc(100% - 42rem), 280px);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (max-width: 799.98px) {
+  .route-minimap {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has([data-route-minimap]),
+  .route-minimap {
+    transition: none;
   }
 }

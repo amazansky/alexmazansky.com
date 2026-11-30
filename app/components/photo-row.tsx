@@ -12,15 +12,11 @@ const SIZES = { medium: 1.5, small: 1.8 } as const;
 
 type PhotoRowProps = {
   children: React.ReactNode;
-  /** Caption under the whole row (per-image captions go on <Image caption>). */
-  caption?: React.ReactNode;
   /**
    * Make the row shorter than full width, centered. "medium" matches a row of
    * two portrait photos; "small" is a little shorter. Scales on every screen.
    */
   size?: keyof typeof SIZES;
-  /** Alternative to `size`: cap the row's height in px. */
-  maxHeight?: number;
   /** Stack the images vertically on small screens instead of keeping a row. */
   stackOnMobile?: boolean;
 };
@@ -36,9 +32,7 @@ type PhotoRowProps = {
  */
 export default function PhotoRow({
   children,
-  caption,
   size,
-  maxHeight,
   stackOnMobile = false,
 }: PhotoRowProps) {
   const items = React.Children.toArray(children).filter(
@@ -53,17 +47,13 @@ export default function PhotoRow({
   const total = ratios.reduce((a, b) => a + b, 0) || 1;
   const gaps = GAP_REM * (items.length - 1);
 
-  let maxWidth: string | undefined;
-  let widthFraction = 1; // share of the content column this row spans
-  if (size) {
-    // Same height as a full-width two-image row whose total aspect is SIZES[size].
-    const fraction = total / SIZES[size];
-    if (fraction < 1) widthFraction = fraction;
-    if (fraction < 1)
-      maxWidth = `calc((100% - ${GAP_REM}rem) * ${fraction.toFixed(4)} + ${gaps}rem)`;
-  } else if (maxHeight) {
-    maxWidth = `calc(${(maxHeight * total).toFixed(1)}px + ${gaps}rem)`;
-  }
+  // With a size, the row is as tall as a full-width row whose total aspect is
+  // SIZES[size], so it spans only part of the column (centered).
+  const widthFraction = size ? Math.min(1, total / SIZES[size]) : 1;
+  const maxWidth =
+    widthFraction < 1
+      ? `calc((100% - ${GAP_REM}rem) * ${widthFraction.toFixed(4)} + ${gaps}rem)`
+      : undefined;
 
   // flex-grow = each image's share of the row => equal heights. Shares sum to
   // 1, so the row always fills its width (a sum below 1 would leave a gap).
@@ -103,11 +93,6 @@ export default function PhotoRow({
           );
         })}
       </div>
-      {caption && (
-        <figcaption className="text-center text-sm text-caption my-2! italic">
-          {caption}
-        </figcaption>
-      )}
     </figure>
   );
 }

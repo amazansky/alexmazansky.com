@@ -10,6 +10,9 @@ import {
   MoodValenceByWeekdayChart,
   MoodValenceOverTimeChart,
 } from "./app/posts/(components)/MoodCharts";
+import SevenHillsMinimap, {
+  RouteStop,
+} from "./app/posts/(components)/SevenHillsMinimap";
 import {
   GuestsOverTimeChart,
   LeaderboardChart,
@@ -95,6 +98,8 @@ export function useMDXComponents(
     h6: createHeading(6),
     Image: ZoomableImage,
     PhotoRow,
+    SevenHillsMinimap,
+    RouteStop,
     a: A,
     code: Code,
     hr: Dinkus,
